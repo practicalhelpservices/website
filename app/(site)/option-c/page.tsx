@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function OptionC() {
-  return <SoftHome variant="nature" />;
+  return <SoftHome variant="nature-blend" />;
 }

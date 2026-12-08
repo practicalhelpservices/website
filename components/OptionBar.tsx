@@ -9,8 +9,7 @@ import { usePathname } from "next/navigation";
 const options = [
   { href: "/", label: "Option A", note: "as designed" },
   { href: "/option-b", label: "Option B", note: "photos of people" },
-  { href: "/option-c", label: "Option C", note: "landscape, clean edge" },
-  { href: "/option-d", label: "Option D", note: "landscape, soft blend" },
+  { href: "/option-c", label: "Option C", note: "landscape photo" },
 ];
 
 export function OptionBar() {

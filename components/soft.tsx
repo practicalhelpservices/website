@@ -6,10 +6,10 @@ import { NatureHero } from "@/components/NatureHero";
 import { CallButton, PhotoSlot, Section } from "@/components/ui";
 import { credentials, site } from "@/lib/site";
 
-// Home page options B, C and D: the Signpost content on a white page with a sage accent.
-// B: photos of people, services as ruled rows.
-// C: full-width landscape hero, services as cards with a small photo each.
-// D: as C, with the photo blended softly behind the text across the hero.
+// Home page options B and C: the Signpost content on an off-white page.
+// B: photos of people, services as ruled rows, sage accent.
+// C: full-width landscape hero with the photo blended softly behind the text,
+//    services as cards with a small photo each, light blue accent.
 // Prices show once, on the services. The full list is on /prices.
 // The copy is the same as the base home page (components/home.tsx).
 
@@ -356,7 +356,7 @@ function HeroText({ roundPhoto }: { roundPhoto: boolean }) {
 export function SoftHome({
   variant,
 }: {
-  variant: "photos" | "nature" | "nature-blend";
+  variant: "photos" | "nature-blend";
 }) {
   const photos = variant === "photos";
   return (
@@ -373,7 +373,7 @@ export function SoftHome({
           </div>
         </section>
       ) : (
-        <NatureHero blend={variant === "nature-blend"}>
+        <NatureHero blend>
           <HeroText roundPhoto />
         </NatureHero>
       )}
