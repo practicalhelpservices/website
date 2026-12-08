@@ -1,0 +1,1699 @@
+/* Practical Help Services Brisbane: "Signpost" design system.
+   Tokens come from the design pack (design/tokens.css). */
+
+:root {
+  /* Colour */
+  --navy: #13294b; /* headings, buttons, ink, utility strip */
+  --navy-hover: #0a1830;
+  --text: #24324a; /* body copy */
+  --muted: #4a5872; /* secondary text: 7:1 on white */
+  --orange: #f28c28; /* accent: ONLY with navy text on it. Never white. */
+  --pale: #eef3f9; /* hero and band backgrounds */
+  --pale-2: #f6f8fb; /* alternate band, "For example" boxes */
+  --line: #e3e8ef; /* card borders, dividers */
+  --photo-placeholder: #d5deea;
+  --white: #ffffff;
+  --page: #ffffff; /* page background */
+  --rule: var(--line);
+
+  /* Type */
+  --font: var(--font-atkinson), Verdana, sans-serif;
+  --fs-body: 1.1875rem; /* 19px desktop */
+  --fs-body-mobile: 1.125rem; /* 18px */
+  --fs-small: 1.0625rem; /* 17px: the smallest size for meaningful copy */
+  --fs-fine: 0.9375rem; /* 15px: footer only */
+  --fs-h1: clamp(2rem, 1.2rem + 3.2vw, 3.25rem); /* 32 to 52px */
+  --fs-h2: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); /* 26 to 36px */
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem); /* 22 to 26px */
+  --lh: 1.5;
+  --lh-tight: 1.1;
+
+  /* Space */
+  --container: 1240px;
+  --gutter: clamp(18px, 3vw, 40px);
+  --section-y: clamp(32px, 6vw, 72px);
+  --gap: 24px;
+
+  /* Shape */
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --border: 2px solid var(--line);
+  --border-strong: 2px solid var(--navy);
+
+  /* Focus */
+  --focus: 0 0 0 3px var(--white), 0 0 0 5px var(--navy);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font);
+  font-size: 100%;
+  color: var(--text);
+  line-height: var(--lh);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  font-size: var(--fs-body-mobile);
+  background: var(--page);
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: var(--fs-body);
+  }
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--navy);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--fs-h1);
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+}
+
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: var(--navy);
+}
+a:hover {
+  color: var(--navy-hover);
+}
+
+strong {
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 10;
+  padding: 12px 18px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  border-radius: var(--radius-btn);
+}
+.skip-link:focus {
+  top: 12px;
+  color: var(--white);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+.section > .container,
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vw, 32px);
+}
+
+.band-pale {
+  background: var(--pale);
+}
+.band-alt {
+  background: var(--pale-2);
+  border-block: var(--border);
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 40em;
+}
+.prose ul {
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.small {
+  font-size: var(--fs-small);
+}
+.muted {
+  color: var(--muted);
+}
+.placeholder {
+  background: #eef1f5;
+  border: 2px dashed var(--navy);
+  border-radius: 10px;
+  padding: 16px 18px;
+  color: var(--navy);
+}
+
+/* Three across or one per row, never two and a lone third. */
+.grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+@media (min-width: 1000px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+  gap: clamp(24px, 4vw, 48px);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 22px;
+  border: var(--border-strong);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--pale);
+}
+.btn-call {
+  min-height: 56px;
+  border-color: var(--orange);
+  background: var(--orange);
+  font-size: 1.25rem;
+}
+.btn-call:hover {
+  background: var(--orange);
+  border-color: var(--navy);
+}
+.btn-navy {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn-navy:hover {
+  background: var(--navy-hover);
+  color: var(--white);
+}
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* ---------- Utility strip and header ---------- */
+
+.utility {
+  background: var(--navy);
+  color: var(--white);
+  font-size: 1rem;
+}
+.utility .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-block: 10px;
+}
+.utility a {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.site-header {
+  border-bottom: var(--border);
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-block: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--orange);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+.brand-sub {
+  font-size: var(--fs-fine);
+  color: var(--muted);
+}
+
+.menu-button {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: var(--border-strong);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.main-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: var(--fs-small);
+  text-decoration: none;
+}
+.main-nav a:hover {
+  background: var(--pale);
+}
+.main-nav a[aria-current="page"] {
+  background: var(--pale);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.main-nav a.nav-cta {
+  padding: 0 18px;
+  background: var(--navy);
+  color: var(--white);
+}
+.main-nav a.nav-cta:hover {
+  background: var(--navy-hover);
+}
+
+@media (max-width: 1039px) {
+  .menu-button {
+    display: flex;
+  }
+  .main-nav {
+    flex-basis: 100%;
+  }
+  .main-nav[data-open="false"] {
+    display: none;
+  }
+  .main-nav ul {
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 6px;
+  }
+  .main-nav a {
+    min-height: 52px;
+    font-size: inherit;
+  }
+  .main-nav a.nav-cta {
+    justify-content: center;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 639px) {
+  .utility {
+    display: none;
+  }
+  .site-header .container {
+    padding-block: 12px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    font-size: 1.0625rem;
+  }
+  .brand-name {
+    font-size: 1.0625rem;
+  }
+  .brand-sub {
+    font-size: 0.875rem;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: clamp(16px, 4vw, 48px);
+  padding-block: clamp(26px, 5vw, 64px);
+}
+.hero-main {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 22px);
+}
+.hero-aside {
+  flex: 0 1 420px;
+  min-width: min(100%, 300px);
+}
+.lead {
+  max-width: 32em;
+}
+@media (min-width: 768px) {
+  .lead {
+    font-size: 1.375rem;
+  }
+}
+.hero-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.hero-person p {
+  font-size: var(--fs-small);
+  max-width: 26em;
+  flex: 1 1 14em;
+}
+.hero-hours {
+  display: none;
+  font-size: var(--fs-fine);
+  text-align: center;
+}
+
+.breadcrumb {
+  font-size: var(--fs-small);
+}
+
+.photo-slot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: var(--photo-placeholder);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.photo-round {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+}
+.photo-large {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-card);
+  font-size: var(--fs-small);
+}
+
+/* ---------- Price card and tables ---------- */
+
+.card {
+  border: var(--border);
+  border-radius: var(--radius-card);
+  padding: clamp(18px, 2.4vw, 26px);
+  background: var(--white);
+}
+.card h2,
+.card h3 {
+  font-size: 1.375rem;
+  margin-bottom: 8px;
+}
+.card-strong {
+  border: var(--border-strong);
+  padding: clamp(18px, 2.6vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card-strong .btn-call {
+  margin-top: 6px;
+}
+
+.price-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.price-rows > div:last-child {
+  border-bottom: 0;
+}
+.price-rows.ruled > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.price-rows dd {
+  font-weight: 700;
+  color: var(--navy);
+  text-align: right;
+  white-space: nowrap;
+}
+.card .note {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+}
+
+/* ---------- Service cards (home) ---------- */
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  padding: clamp(18px, 2.6vw, 30px);
+}
+.service-card:hover {
+  border-color: var(--navy);
+}
+.service-card .btn {
+  margin-top: auto;
+}
+/* The whole card is a link target: the button's link stretches over it. */
+.service-card .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+.example-box {
+  background: var(--pale-2);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: var(--fs-small);
+}
+
+/* ---------- Steps ---------- */
+
+.steps {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  /* Four across, two by two, or a list. Never three and one. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1160px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step-num {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-title {
+  font-size: 1.3125rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+@media (max-width: 639px) {
+  .steps {
+    gap: 16px;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    row-gap: 2px;
+  }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    font-size: 1.125rem;
+    grid-row: span 2;
+  }
+  .step-title {
+    font-size: inherit;
+    align-self: end;
+  }
+}
+
+/* ---------- Credentials ---------- */
+
+.tiles {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 12px;
+}
+.tiles li {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.tiles.on-white li {
+  background: var(--pale);
+}
+.tiles strong {
+  display: block;
+}
+@media (max-width: 639px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    font-size: 1rem;
+  }
+  .tiles li {
+    padding: 12px;
+  }
+}
+
+.map-slot {
+  aspect-ratio: 16 / 7;
+  background: var(--photo-placeholder);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-size: var(--fs-fine);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Example cases ---------- */
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--gap);
+}
+.case {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  padding: clamp(18px, 2.4vw, 26px);
+  background: var(--white);
+}
+.case-kind {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.case h3 {
+  font-size: 1.375rem;
+}
+
+/* ---------- Questions ---------- */
+
+.qa {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 40em;
+}
+.qa > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.qa h3 {
+  font-size: 1.3125rem;
+  line-height: 1.25;
+}
+.jump-list {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Contact ---------- */
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 20px;
+}
+.trio a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 26px;
+  border: var(--border-strong);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+}
+.trio a:hover {
+  background: var(--pale);
+}
+.trio .trio-label {
+  font-size: var(--fs-small);
+}
+.trio .trio-main {
+  font-size: 1.375rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.trio .trio-sub {
+  font-size: 1rem;
+}
+.trio a.trio-phone {
+  background: var(--navy);
+  color: var(--white);
+}
+.trio a.trio-phone:hover {
+  background: var(--navy-hover);
+}
+.trio a.trio-phone .trio-main {
+  font-size: 1.75rem;
+}
+.only-mobile {
+  display: none;
+}
+.contact-hours {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  /* Mobile: a navy band with the call button first. */
+  .contact-band {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .contact-band h2 {
+    color: var(--white);
+  }
+  .contact-band .trio {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-band .trio a {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 8px 16px;
+    border-color: var(--white);
+    border-radius: var(--radius-btn);
+    color: var(--white);
+    text-align: center;
+  }
+  .contact-band .trio a:hover {
+    background: var(--navy-hover);
+  }
+  .contact-band .trio-label,
+  .contact-band .trio-sub {
+    display: none;
+  }
+  .contact-band .trio .trio-main,
+  .contact-band .trio a.trio-phone .trio-main {
+    font-size: inherit;
+  }
+  .contact-band .trio a.trio-phone {
+    order: -1;
+    min-height: 56px;
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--navy);
+    font-size: 1.25rem;
+  }
+  .contact-band .trio a.trio-email {
+    order: 1;
+    border: 0;
+    font-weight: 400;
+    text-decoration: underline;
+  }
+  .contact-band .trio a.trio-email .trio-main {
+    font-weight: 400;
+  }
+  .contact-band .only-mobile {
+    display: inline;
+  }
+  .contact-band .contact-hours {
+    display: block;
+    font-size: var(--fs-fine);
+    text-align: center;
+  }
+  .contact-band .contact-note {
+    font-size: var(--fs-fine);
+  }
+  .contact-band :focus-visible {
+    box-shadow:
+      0 0 0 3px var(--navy),
+      0 0 0 5px var(--white);
+  }
+  .hero-hours {
+    display: block;
+  }
+}
+
+/* ---------- Form ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 34em;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label,
+.form legend {
+  font-weight: 700;
+  color: var(--navy);
+}
+.field input,
+.field select {
+  min-height: 52px;
+  padding: 8px 14px;
+  border: var(--border-strong);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
+.form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.form legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.choice input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--navy);
+}
+.form-message {
+  border: var(--border-strong);
+  border-radius: var(--radius-btn);
+  padding: 16px 18px;
+  background: var(--pale);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: var(--border);
+  font-size: var(--fs-fine);
+  color: var(--muted);
+}
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 28px 44px;
+}
+.site-footer ul {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.site-footer p {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- Home page, mobile adjustments (match the 390px reference) ---------- */
+
+.show-mobile {
+  display: none;
+}
+.section-stack {
+  gap: 16px;
+}
+.home-trust h2 {
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2rem);
+}
+
+@media (max-width: 639px) {
+  .hide-mobile {
+    display: none;
+  }
+  .show-mobile {
+    display: flex;
+  }
+  .service-icon {
+    display: none;
+  }
+  .home-trust {
+    background: var(--white);
+  }
+  .home-trust .tiles li {
+    background: var(--pale);
+  }
+  .photo-round {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (min-width: 900px) {
+  .tiles.on-white {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.brand {
+  min-height: 44px;
+}
+
+/* ---------- Home hero: who and what first ---------- */
+
+.home-hero .hero-aside {
+  display: flex;
+  justify-content: flex-end;
+}
+.home-hero .photo-large {
+  max-width: 380px;
+}
+.hero-fine {
+  font-size: var(--fs-small);
+}
+.home-hero .hero-person .photo-slot {
+  display: none;
+}
+/* Below this width the large photo no longer fits beside the text. */
+@media (max-width: 1079px) {
+  .home-hero .hero-aside {
+    display: none;
+  }
+  .home-hero .hero-person .photo-slot {
+    display: flex;
+  }
+}
+
+/* ---------- Draft options bar (review aid, remove before launch) ---------- */
+
+.option-bar {
+  background: #eef1f5;
+  border-bottom: 2px dashed var(--navy);
+  color: var(--navy);
+  font-size: 1rem;
+}
+.option-bar .container,
+.option-bar ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+.option-bar ul {
+  padding: 0;
+  list-style: none;
+}
+.option-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.option-bar a[aria-current="page"] {
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.option-note {
+  font-weight: 400;
+}
+@media (max-width: 639px) {
+  .option-note {
+    display: none;
+  }
+}
+
+/* ---------- Options B, C and D: white page, sage accent, fewer boxes ---------- */
+
+/* Tokens are set on body so the header and footer pick them up too. */
+body:has(.soft) {
+  /* A neutral off-white page (no yellow in it), with neutrals that lean
+     slightly green to sit with the sage. No cream or sand. Cards stay white. */
+  --page: #f8faf8;
+  --page-rgb: 248 250 248; /* the same colour, for the hero washes */
+  --tint: #e8f0e7; /* the steps and contact bands */
+  --pale: #eef3ef;
+  --pale-2: #f5f8f5;
+  /* Borders are see-through navy, so they sit right on the off-white page,
+     on white cards and on the green bands alike. */
+  --line: rgb(19 41 75 / 0.12);
+  --rule: rgb(19 41 75 / 0.24);
+  --photo-placeholder: #dfe9de;
+  --border: 2px solid var(--line);
+  /* The accent. Sage in place of orange, which read as a warning colour.
+     Still only ever used with navy text on it. */
+  --orange: #a3c7ab;
+}
+
+.soft h1 {
+  letter-spacing: -0.015em;
+}
+.soft h2 {
+  letter-spacing: -0.01em;
+}
+.soft p,
+.soft li,
+.soft dd {
+  text-wrap: pretty;
+}
+.soft a:not(.btn) {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.07em;
+}
+.soft a:not(.btn):hover {
+  text-decoration-thickness: 0.14em;
+}
+.soft .price-rows dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Services as ruled rows, mediation first and largest. */
+.svc-list {
+  display: flex;
+  flex-direction: column;
+}
+.svc {
+  display: grid;
+  gap: 14px clamp(24px, 5vw, 64px);
+  padding-block: clamp(24px, 4vw, 44px);
+  border-top: 1px solid var(--rule);
+}
+.svc:first-child {
+  border-top: 2px solid var(--navy);
+}
+.svc:last-child {
+  padding-bottom: 0;
+}
+.svc:first-child h3 {
+  font-size: var(--fs-h2);
+}
+.svc-text,
+.svc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.svc-body {
+  max-width: 36em;
+}
+.svc.has-photo .photo-frame {
+  order: -1;
+}
+@media (min-width: 800px) {
+  .svc {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  }
+  .svc.has-photo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .svc.has-photo:nth-child(odd) .photo-frame {
+    order: 0;
+  }
+}
+
+.photo-frame {
+  margin: 0;
+}
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  /* Slightly muted so mixed photos sit together. */
+  filter: saturate(0.92);
+}
+.photo-frame figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-fine);
+  color: var(--muted);
+}
+.photo-box {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(16px, 4vw, 40px);
+  border-radius: var(--radius-card);
+  background: var(--photo-placeholder);
+  color: var(--text);
+  font-size: var(--fs-fine);
+  line-height: 1.4;
+  text-align: center;
+}
+.photo-box strong {
+  font-size: var(--fs-small);
+}
+.photo-box span {
+  max-width: 24em;
+}
+
+.photo-hero .hero-main {
+  flex: 1.25 1 460px;
+}
+.photo-hero .photo-frame {
+  flex: 1 1 420px;
+  min-width: min(100%, 280px);
+  align-self: center;
+}
+
+/* Price lists and qualifications lose their boxes and sit on rules. */
+.soft .card:not(.card-strong) {
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 2px solid var(--navy);
+  border-radius: 0;
+  background: none;
+}
+
+/* ---------- Option C: full-width landscape hero ---------- */
+
+.nature-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.nature-hero > img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center bottom;
+}
+/* A page-coloured wash keeps the text readable over the photo. */
+.nature-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--page-rgb)) 0%,
+    rgb(var(--page-rgb)) calc(100% - 80vw),
+    rgb(var(--page-rgb) / 0) calc(100% - 50vw)
+  );
+}
+/* On a phone the photo sits under the text, so the mountains stay in view. */
+@media (max-width: 799px) {
+  .nature-hero > img {
+    top: auto !important;
+    height: 80vw !important;
+  }
+}
+.nature-hero .container {
+  padding-bottom: 58vw;
+}
+.nature-hero .hero-main {
+  flex: 0 1 620px;
+  /* The text stays on the solid part of the wash, clear of the photo. */
+  max-width: 52%;
+}
+@media (max-width: 799px) {
+  .nature-hero .hero-main {
+    max-width: none;
+  }
+}
+/* Review strip under the hero: names the stand-in photo and links the others. */
+.nature-caption {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--navy);
+  background: #eef1f5;
+  color: var(--navy);
+  font-size: var(--fs-fine);
+  line-height: 1.5;
+}
+.nature-caption .container {
+  display: block;
+}
+.nature-caption button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (min-width: 800px) {
+  .nature-hero::before {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--page-rgb)) 0%,
+      rgb(var(--page-rgb)) 54%,
+      rgb(var(--page-rgb) / 0) 70%
+    );
+  }
+  .nature-hero .container {
+    align-items: center;
+    min-height: clamp(540px, 78vh, 760px);
+    padding-bottom: clamp(26px, 5vw, 64px);
+  }
+}
+
+/* Option C: service cards with a photo on top, no icons or inner boxes. */
+.soft-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--white);
+}
+.soft-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: saturate(0.92);
+}
+.soft-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(18px, 2.4vw, 26px);
+}
+.soft-card .text-link {
+  margin-top: auto;
+}
+/* The whole card is a link target. */
+.soft-card .text-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Options B and C: a quieter first screen ---------- */
+
+/* The navy strip repeated the free chat and the phone number, both of which
+   are in the hero. The hours move to the line under the call button. */
+body:has(.soft) .utility {
+  display: none;
+}
+/* "Get in touch" is an ordinary nav link, so the call button is the only
+   filled button on the first screen. */
+body:has(.soft) .main-nav a.nav-cta {
+  background: none;
+  color: var(--navy);
+}
+body:has(.soft) .main-nav a.nav-cta:hover {
+  background: var(--pale);
+}
+.hero-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+/* Type scale for these options: 52 / 36 / 22 / 19 / 17.
+   Supporting lines are muted so they sit behind the lead. */
+.soft .hero-person p,
+.soft .hero-fine {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.soft .btn-call {
+  font-size: inherit;
+}
+.soft .step-title {
+  font-size: 1.375rem;
+}
+.soft .home-trust h2 {
+  font-size: var(--fs-h2);
+}
+@media (max-width: 639px) {
+  .soft .step-title {
+    font-size: inherit;
+  }
+}
+
+/* ---------- Options B and C: sections that look different from each other ---------- */
+
+/* Steps: a green-tinted band, with the four numbers joined by a line so it
+   reads as one sequence and not four blocks. */
+.soft .band-alt {
+  border: 0;
+  background: var(--tint);
+}
+.soft .step-num {
+  border: 2px solid var(--orange);
+  background: var(--white);
+}
+@media (min-width: 1160px) {
+  .soft .steps li {
+    position: relative;
+  }
+  .soft .steps li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: 60px;
+    right: -12px;
+    height: 2px;
+    background: var(--orange);
+  }
+}
+
+/* ---------- Options B and C: rounder buttons and mark, lighter contact ---------- */
+
+/* Fully rounded buttons, in place of the 10px-radius corners. */
+body:has(.soft) {
+  --radius-btn: 999px;
+}
+.soft .btn {
+  padding-inline: 28px;
+}
+
+/* Contact, on the tinted band. Left: one reading line from the heading to
+   the call button to the other ways. Right: the practical facts as ruled rows.
+   Both columns start on the same line and share the same left edges. */
+.soft-contact {
+  background: var(--tint);
+}
+.soft-contact-grid {
+  display: grid;
+  gap: 32px clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+.soft-contact-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.soft-contact-main h2 {
+  margin: 0;
+}
+.soft-contact-main p {
+  margin: 0;
+}
+.soft-contact-main .hero-action {
+  margin-top: 4px;
+}
+.soft-contact-other {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+.soft-contact-other a {
+  color: var(--navy);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.soft-contact-facts {
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.soft-contact-facts > div {
+  display: grid;
+  gap: 2px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.soft-contact-facts dt {
+  color: var(--navy);
+  font-weight: 700;
+}
+.soft-contact-facts dd {
+  margin: 0;
+}
+@media (min-width: 520px) {
+  .soft-contact-facts > div {
+    grid-template-columns: 9.5em minmax(0, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .soft-contact-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  /* The first rule sits level with the top of the heading's letters. */
+  .soft-contact-facts {
+    margin-top: 0.4em;
+  }
+}
+@media (max-width: 639px) {
+  .soft-contact-main .hero-action {
+    align-self: stretch;
+  }
+}
+
+/* ---------- Options B and C: qualifications beside Amanda's photo ---------- */
+
+.soft-trust-grid {
+  display: grid;
+  align-items: center;
+  gap: 24px clamp(24px, 5vw, 64px);
+}
+.soft-trust .photo-large {
+  max-width: 220px;
+}
+.soft-trust-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.quals {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 18px 32px;
+  margin-block: 6px;
+}
+.quals li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 24px;
+}
+.quals li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.quals span {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+@media (min-width: 800px) {
+  .soft-trust-grid {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  }
+  .soft-trust .photo-large {
+    max-width: 320px;
+  }
+}
+
+/* ---------- Options B and C: fixes from the design review ---------- */
+
+/* One call button style everywhere: solid navy, white text. */
+.soft .btn-call,
+.soft .btn-call:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+.soft .btn-call:hover {
+  border-color: var(--navy-hover);
+  background: var(--navy-hover);
+}
+/* The free first chat sits beside the button, not in small print under it. */
+.hero-free {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+.hero-free span {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+/* Service cards: three across or one per row, never two and a lone third.
+   In between, each card lies on its side with the photo on the left. */
+.soft-cards {
+  display: grid;
+  gap: var(--gap);
+}
+@media (min-width: 640px) and (max-width: 999px) {
+  .soft-card {
+    flex-direction: row;
+  }
+  .soft-card img {
+    flex: 0 0 38%;
+    width: 38%;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+}
+@media (min-width: 1000px) {
+  .soft-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Steps: four across, or two by two, or a list. Never three and one. */
+.soft .steps {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .soft .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1160px) {
+  .soft .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Option D: the landscape blended softly behind the text ---------- */
+
+/* The photo shows faintly under the text and clears gradually to the right.
+   The wash stays at 90% or more under the text column so it remains readable. */
+@media (min-width: 800px) {
+  .nature-blend::before {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--page-rgb) / 0.94) 0%,
+      rgb(var(--page-rgb) / 0.9) 50%,
+      rgb(var(--page-rgb) / 0) 82%
+    );
+  }
+}
+
+/* ---------- Landscape hero: stand-in photo variations ---------- */
+
+/* For a photo whose subject is on its left: the photo takes the right-hand
+   side of the hero only, and its left edge fades into the page. */
+@media (min-width: 800px) {
+  .nature-hero.photo-right > img {
+    left: auto !important;
+    right: 0;
+    width: 58% !important;
+    object-position: left center;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
+    mask-image: linear-gradient(90deg, transparent, #000 30%);
+  }
+  /* Keeps the bay and the sky in view beside the pandanus. */
+  .nature-hero.photo-cliffs > img {
+    object-position: 35% center;
+  }
+}
+/* On a phone these photos have detail right to their top edge, so the text
+   finishes on the solid page colour above the photo instead of running onto it. */
+@media (max-width: 799px) {
+  .nature-hero.photo-clear::before {
+    background: linear-gradient(
+      180deg,
+      rgb(var(--page-rgb)) 0%,
+      rgb(var(--page-rgb)) calc(100% - 62vw),
+      rgb(var(--page-rgb) / 0) calc(100% - 46vw)
+    );
+  }
+  .nature-hero.photo-clear .container {
+    padding-bottom: 68vw;
+  }
+}
+
+/* ---------- Stand-in portrait in the "Photo of Amanda" slots ---------- */
+
+.photo-slot {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+.photo-slot > img {
+  object-fit: cover;
+  object-position: 62% 22%;
+}
+.photo-slot-note {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--navy);
+  font-size: 0.8125rem;
+}
+/* The round slot is small, so it zooms in on the face. */
+.photo-round > img {
+  transform: translate(-12%, 24%) scale(2.1);
+  transform-origin: 62% 24%;
+}
+
+/* ---------- Option D: light blue in place of the sage ---------- */
+
+/* Same layout as option C's family, with the green tints swapped for light
+   blues that sit with the navy and the water in the hero photo. This block
+   stays last so it wins over the shared tokens above. */
+body:has(.theme-blue) {
+  --page: #f7f9fc;
+  --page-rgb: 247 249 252;
+  --pale: #ecf2f9;
+  --pale-2: #f3f7fb;
+  --tint: #e3edf7;
+  --photo-placeholder: #d9e5f1;
+  --orange: #a8c8e6; /* the accent: step circles, list dots. Navy text only. */
+}
